@@ -1,17 +1,20 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
 import type { SiteConfig } from '../../lib/site-config';
 import { uiStringsFor } from '../../lib/ui-strings';
 
-type ChromeProps = { config: SiteConfig; currentPath?: string };
+type ChromeProps = { config: SiteConfig };
 const normalize = (path: string) => path.replace(/\/$/, '') || '/';
 
-export function SiteHeader({ config, currentPath = '/' }: ChromeProps) {
+export function SiteHeader({ config }: ChromeProps) {
+  const pathname = normalize(usePathname() ?? '/');
   const t = uiStringsFor(config.language);
   return <>
     <a className="skip-link" href="#main-content">{t.skip}</a>
     <header className="site-header">
       <a href="/" className="brand">{config.brandLogo && <img src={config.brandLogo} alt="" width="32" height="32"/>}{config.brandName}</a>
-      <nav aria-label={t.navigation}>{config.nav.filter(link => link.href !== '/').map(link => <a key={link.href} href={link.href} aria-current={normalize(currentPath) === normalize(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav>
-      {config.runtimeRequirements?.requiresAuth && <a className="sign-in" href="/api/auth/google/start" data-shipsite-google-login>{t.signIn}</a>}
+      <nav aria-label={t.navigation}>{config.nav.filter(link => link.href !== '/').map(link => <a key={link.href} href={link.href} aria-current={pathname === normalize(link.href) ? 'page' : undefined}>{link.label}</a>)}</nav>
     </header>
   </>;
 }

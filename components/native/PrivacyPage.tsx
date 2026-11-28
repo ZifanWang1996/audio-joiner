@@ -2,9 +2,9 @@ import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import { InlineCopy, SectionCopy } from './SectionCopy';
 import type { NativeRouteProps } from './registry';
 
-export default function PrivacyPage({ content, config, route }: NativeRouteProps) {
+export default function PrivacyPage({ content, config }: NativeRouteProps) {
   return <>
-    <SiteHeader config={config} currentPath={route.path}/>
+    <SiteHeader config={config}/>
     <main id="main-content" tabIndex={-1} className="site-container interior privacy-page">
       <section data-copy="opening" className="interior-opening"><h1>{content.h1}</h1><p><InlineCopy text={content.heroText ?? ""}/></p></section>
       <div className="privacy-index">{content.sections.map(section => <section id={section.id} key={section.id} className="privacy-entry">

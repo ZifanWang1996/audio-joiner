@@ -2,9 +2,9 @@ import { SiteHeader, SiteFooter } from '../site/SiteChrome';
 import { SectionCopy } from './SectionCopy';
 import type { NativeRouteProps } from './registry';
 
-export default function TermsPage({ content, config, route }: NativeRouteProps) {
+export default function TermsPage({ content, config }: NativeRouteProps) {
   return <>
-    <SiteHeader config={config} currentPath={route.path}/>
+    <SiteHeader config={config}/>
     <main id="main-content" tabIndex={-1} className="site-container interior terms-page">
       <article className="reading-column">
         <header className="interior-opening"><h1>{content.h1}</h1><p>{content.heroText}</p></header>

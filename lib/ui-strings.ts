@@ -28,7 +28,7 @@ const primary = {
   result: 'Joined recording', play: 'Play', pause: 'Pause playback', audition: 'Listen to join {start}–{end}', stopAudition: 'Pause join {start}–{end}',
   seek: 'Playback position', edit: 'Edit sequence', download: 'Download {format}', share: 'Copy tool link', copied: 'Tool link copied', copyError: 'Copy the address from your browser to share the tool.',
   contactEmail: 'Your email', contactMessage: 'Message', contactSend: 'Send message', contactSending: 'Sending message…', contactSent: 'Message sent to the owner.', contactFailed: 'Your message was not sent. Please try again.',
-  billingSchedule: 'Billing schedule', billingMonth: 'Monthly', billingYear: 'Yearly', salesPaused: 'New Pro subscriptions are currently paused.', checked: 'Last checked',
+  billingSchedule: 'Billing schedule', billingMonth: 'Monthly', billingYear: 'Yearly', proComingSoon: 'Coming soon', checked: 'Last checked',
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

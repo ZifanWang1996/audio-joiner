@@ -5,7 +5,7 @@ import type { PageContent, PageSection } from '../../lib/content';
 import type { UiStrings } from '../../lib/ui-strings';
 import { InlineCopy } from './SectionCopy';
 
-export default function PriceTiers({ section, ctas, sales, t }: { section: PageSection; ctas: PageContent['ctas']; sales: boolean; t: UiStrings }) {
+export default function PriceTiers({ section, ctas, t }: { section: PageSection; ctas: PageContent['ctas']; t: UiStrings }) {
   const [yearly, setYearly] = useState(false);
   return <>
     <fieldset className="billing-switch">
@@ -20,9 +20,8 @@ export default function PriceTiers({ section, ctas, sales, t }: { section: PageS
         <h3>{item.title}</h3>
         <p><strong className="price-figure">{price}</strong>{rest?.startsWith('.') ? null : rest?.split('.')[0]}</p>
         <p><InlineCopy text={rest?.slice(rest.indexOf('.') + 1).trim() ?? ''}/></p>
-        {cta && (i === 0 ? <a className="button page-primary" href={cta.href}>{cta.label}</a> : sales && <a className="button" data-shipsite-checkout data-product={cta.product} href={`/api/pay/checkout?plan=${encodeURIComponent(cta.product ?? '')}`}>{cta.label}</a>)}
+        {i === 0 && cta ? <a className="button page-primary" href={cta.href}>{cta.label}</a> : i > 0 ? <p className="sales-note">{t.proComingSoon}</p> : null}
       </article>;
     })}</div>
-    {!sales && <p className="sales-note">{t.salesPaused}</p>}
   </>;
 }

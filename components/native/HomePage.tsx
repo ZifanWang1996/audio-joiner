@@ -4,9 +4,9 @@ import { uiStringsFor } from '../../lib/ui-strings';
 import type { NativeRouteProps } from './registry';
 import JoinEditor from './JoinEditor';
 
-export default function HomePage({ config, content, route }: NativeRouteProps) {
+export default function HomePage({ config, content }: NativeRouteProps) {
   return <>
-    <SiteHeader config={config} currentPath={route.path} />
+    <SiteHeader config={config} />
     <main id="main-content" className="home-main" tabIndex={-1}>
       <div className="home-stage">
         <div className="home-intro"><h1>{content.h1}</h1><p className="lead">{content.heroText}</p></div>
