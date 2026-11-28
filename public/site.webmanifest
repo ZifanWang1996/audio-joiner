@@ -1,0 +1,16 @@
+{
+  "name": "Audio Joiner",
+  "short_name": "Audio Joiner",
+  "description": "Put your recordings in order, listen across each join, then download one complete MP3 or WAV without uploading your audio.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6ce53",
+  "theme_color": "#f6ce53",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
