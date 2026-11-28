@@ -1,4 +1,4 @@
-import type { CapabilityContract, CapabilityRunContext, CapabilityRunner } from './capability-runtime';
+import type { CapabilityContract, CapabilityRunContext, CapabilityResult, CapabilityRunner } from './capability-runtime';
 import { DEFAULTS, SAMPLE_RATE } from '../components/native/audio-engine';
 import type { Settings, Track } from '../components/native/audio-engine';
 import { runAudioExport } from '../components/native/run-audio-export';
@@ -24,7 +24,7 @@ type JoinContext = CapabilityRunContext & {
   onProgress?: (progress: EncodeProgress) => void;
 };
 
-const join: CapabilityRunner = async (values, context: JoinContext) => {
+const join = async (values: Parameters<CapabilityRunner>[0], context: JoinContext): Promise<CapabilityResult & { frames?: number }> => {
   const { tracks, signal = new AbortController().signal, onProgress = () => {} } = context;
   const input = values.clips;
   const files = Array.isArray(input) ? input : input instanceof File ? [input] : [];
@@ -47,8 +47,8 @@ const join: CapabilityRunner = async (values, context: JoinContext) => {
       }
     }
     signal.throwIfAborted();
-    const { blob } = await runAudioExport(ordered, settings, signal, onProgress);
-    return { status: 'success', file: { url: URL.createObjectURL(blob), name: `joined-audio.${format}`, bytes: blob.size, mimeType: blob.type } };
+    const { blob, frames } = await runAudioExport(ordered, settings, signal, onProgress);
+    return { status: 'success', frames, file: { url: URL.createObjectURL(blob), name: `joined-audio.${format}`, bytes: blob.size, mimeType: blob.type } };
   } catch {
     return { status: 'error' };
   } finally {
@@ -57,7 +57,7 @@ const join: CapabilityRunner = async (values, context: JoinContext) => {
 };
 
 export const capabilityContracts = [joinContract];
-export const capabilityRunners = { 'join-audio': join as (values: Parameters<CapabilityRunner>[0], context: JoinContext) => ReturnType<CapabilityRunner> };
+export const capabilityRunners = { 'join-audio': join };
 export function capabilityById(id?: string): CapabilityContract | undefined {
   return capabilityContracts.find(contract => contract.id === id);
 }

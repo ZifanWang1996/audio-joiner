@@ -5,7 +5,7 @@ import type { UiStrings } from '../../lib/ui-strings';
 import { formatMessage } from '../../lib/ui-strings';
 import { clock, DEFAULTS, mix, peaks, SAMPLE_RATE, timeline, matchGain } from './audio-engine';
 import type { Settings, Track } from './audio-engine';
-import { runAudioExport } from './run-audio-export';
+import { capabilityRunners, joinContract } from '../../lib/capabilities';
 import { ClipWave } from './ClipWave';
 
 type Clip = { id: string; name: string; track?: Track; peaks?: number[] };
@@ -151,7 +151,7 @@ export default function JoinEditor({ t }: { t: UiStrings }) {
 
   async function exportAudio() {
     if (job.current || loading.current) return;
-    if (!ready) { setNotice(t.addHint); file.current?.previousElementSibling?.querySelector('button')?.focus(); return; }
+    if (!ready) { setNotice(t.addHint); document.querySelector<HTMLLabelElement>('label[for="join-clips"]')?.focus(); return; }
     resetResult();
     setNotice('');
     const run = new AbortController();
@@ -159,34 +159,36 @@ export default function JoinEditor({ t }: { t: UiStrings }) {
     setWork({ label: t.reading, value: 0, eta: 0 });
     const started = performance.now();
     try {
-      const encoded = await runAudioExport(tracks, settings, run.signal, p => {
+      const encoded = await capabilityRunners[joinContract.operation as 'join-audio']({}, { params: settings, tracks, signal: run.signal, onProgress: p => {
         const value = Math.round(p.value);
         setWork({ label: p.stage === 'read' ? t.reading : p.stage === 'join' ? t.joining : t.encoding, value, eta: value > 0 ? Math.ceil((performance.now() - started) / 1000 * (100 - value) / value) : 0 });
-      });
-      url.current = URL.createObjectURL(encoded.blob);
+      } });
+      if (encoded.status !== 'success' || !encoded.file || !encoded.frames) throw new Error('Export failed');
+      url.current = encoded.file.url;
+      const frameCount = encoded.frames;
       const { spans } = timeline(tracks, settings);
       if (settings.match) spans.forEach(s => { s.gain = matchGain(s); });
       const wave = Array.from({ length: 96 }, (_, i) => {
-        const n = Math.min(1024, encoded.frames - Math.floor(encoded.frames * i / 96));
+        const n = Math.min(1024, frameCount - Math.floor(frameCount * i / 96));
         const values = [new Float32Array(n), new Float32Array(n)];
-        mix(spans, values, Math.floor(encoded.frames * (i / 96)), n, settings.match);
+        mix(spans, values, Math.floor(frameCount * (i / 96)), n, settings.match);
         return values.reduce((p, channel) => channel.reduce((max, v) => Math.max(max, Math.abs(v)), p), 0);
       });
-      setResult({ url: url.current, name: `joined-audio.${settings.format}`, bytes: encoded.blob.size, seconds: encoded.frames / SAMPLE_RATE, format: settings.format, wave });
+      setResult({ url: url.current, name: encoded.file.name, bytes: encoded.file.bytes, seconds: frameCount / SAMPLE_RATE, format: settings.format, wave });
     } catch { setNotice(run.signal.aborted ? t.stopped : t.exportError); }
     finally { job.current = null; setWork(undefined); }
   }
 
-  return <section className="join-editor" data-tool="join" data-tool-id="join" aria-labelledby="join-label">
+  return <section className="join-editor" data-tool="join" data-tool-id="join" data-capability={joinContract.id} data-operation={joinContract.operation} aria-labelledby="join-label">
     <h2 id="join-label">{t.sequence}</h2>
     <div className={`drop-zone${drag ? ' drag-over' : ''}${clips.length ? ' has-clips' : ''}`} onDragOver={e => { e.preventDefault(); if (!busy) setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={e => { e.preventDefault(); setDrag(false); void load(Array.from(e.dataTransfer.files)); }}>
       <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/></svg>
       <p>{t.drop}</p>
-      <button type="button" className="button" disabled={busy} onClick={() => file.current?.click()}>{clips.length ? t.add : t.choose}</button>
+      <label htmlFor="join-clips" className="button" tabIndex={busy ? -1 : 0} aria-disabled={busy || undefined} onKeyDown={e => { if (!busy && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); file.current?.click(); } }}>{clips.length ? t.add : t.choose}</label>
     </div>
-    <input hidden ref={file} type="file" accept={accept} multiple aria-label={t.choose} data-input="clips" data-tool-input="clips" onChange={e => { void load(Array.from(e.currentTarget.files ?? [])); e.currentTarget.value = ''; }} />
+    <input hidden id="join-clips" disabled={busy} ref={file} type="file" accept={accept} multiple aria-label={t.choose} data-input="clips" data-tool-input="clips" onChange={e => { void load(Array.from(e.currentTarget.files ?? [])); e.currentTarget.value = ''; }} />
     <input hidden ref={replaceFile} type="file" accept={accept} aria-label={t.replace} onChange={e => { void load(Array.from(e.currentTarget.files ?? []), replacing.current); e.currentTarget.value = ''; }} />
-    {clips.length > 0 && <ol className="queue" aria-label={t.queue}>{clips.map((clip, i) => <li key={clip.id}>
+    {clips.length > 0 && <ol className="queue" aria-label={t.queue}>{clips.map((clip, i) => <li key={clip.id} data-clip>
       <div className="clip-row">
         <span className="clip-index" aria-hidden="true">{i + 1}</span>
         <div className="clip-title"><strong>{clip.name}</strong>{clip.track && <small>{clock((clip.track.outFrame - clip.track.inFrame) / SAMPLE_RATE)}</small>}</div>
@@ -204,13 +206,13 @@ export default function JoinEditor({ t }: { t: UiStrings }) {
         const label = edge === 'inFrame' ? t.start : t.end;
         return <div key={edge}><label>{label} <input disabled={busy} type="number" min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="any" value={+seconds.toFixed(3)} onChange={e => trim(clip, edge, e.target.value)} /></label><input disabled={busy} type="range" aria-label={`${t.trim}: ${label}`} min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="0.001" value={seconds} onChange={e => trim(clip, edge, e.target.value)} /></div>;
       })}</div></details>}
-      {clip.track && clips[i + 1]?.track && <button type="button" className="quiet seam" disabled={busy} onClick={() => void listen(i)}>{formatMessage(audition === i ? t.stopAudition : t.audition, { start: i + 1, end: i + 2 })}</button>}
+      {clip.track && clips[i + 1]?.track && <button type="button" className="quiet seam" data-audition disabled={busy} onClick={() => void listen(i)}>{formatMessage(audition === i ? t.stopAudition : t.audition, { start: i + 1, end: i + 2 })}</button>}
     </li>)}</ol>}
     <div className="editor-bar">
       <label className="format-control">{t.format}<select data-input="format" data-tool-input="format" value={settings.format} disabled={busy} onChange={e => adjust({ format: e.target.value as Settings['format'] })}><option value="wav">WAV</option><option value="mp3">MP3</option></select></label>
       <details className="more-options"><summary>{t.more}</summary><div className="option-fields">
-        <label>{t.between}<select data-input="boundary" data-tool-input="boundary" disabled={busy} value={settings.boundary} onChange={e => adjust({ boundary: e.target.value as Settings['boundary'], seconds: e.target.value === 'crossfade' ? Math.max(0.1, settings.seconds) : settings.seconds })}><option value="pause">{t.pauseGap}</option><option value="crossfade">{t.crossfade}</option></select></label>
-        <label>{t.seconds}<input data-input="seconds" data-tool-input="seconds" disabled={busy} type="number" min={settings.boundary === 'crossfade' ? 0.1 : 0} max={10} step={0.1} value={settings.seconds} onChange={e => adjust({ seconds: Math.max(settings.boundary === 'crossfade' ? 0.1 : 0, Math.min(10, Number(e.target.value))) })}/></label>
+        <label>{t.between}<select id="boundary" data-input="boundary" data-tool-input="boundary" disabled={busy} value={settings.boundary} onChange={e => adjust({ boundary: e.target.value as Settings['boundary'], seconds: e.target.value === 'crossfade' ? Math.max(0.1, settings.seconds) : settings.seconds })}><option value="pause">{t.pauseGap}</option><option value="crossfade">{t.crossfade}</option></select></label>
+        <label>{t.seconds}<input id="seconds" data-input="seconds" data-tool-input="seconds" disabled={busy} type="number" min={settings.boundary === 'crossfade' ? 0.1 : 0} max={10} step={0.1} value={settings.seconds} onChange={e => adjust({ seconds: Math.max(settings.boundary === 'crossfade' ? 0.1 : 0, Math.min(10, Number(e.target.value))) })}/></label>
         {settings.format === 'mp3' && <label>{t.bitrate}<select disabled={busy} value={settings.bitrate} onChange={e => adjust({ bitrate: +e.target.value as Settings['bitrate'] })}>{([128, 192, 320] as const).map(rate => <option key={rate} value={rate}>{rate} kbps</option>)}</select></label>}
         <label className="check"><input type="checkbox" disabled={busy} checked={settings.match} onChange={e => adjust({ match: e.target.checked })}/>{t.match}</label>
         <small>{t.mp3Note}</small>

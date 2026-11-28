@@ -1,7 +1,7 @@
 import type { PageSection } from '../../lib/content';
 
 export function InlineCopy({ text }: { text: string }) {
-  return <>{text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)]+\))/g).map((part, i) => {
+  return <>{text.split(/(\[[^\]]+\]\((?:https?:\/\/|\/(?!\/))[^)]*\))/g).map((part, i) => {
     const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
     return link ? <a key={i} href={link[2]}>{link[1]}</a> : part;
   })}</>;
