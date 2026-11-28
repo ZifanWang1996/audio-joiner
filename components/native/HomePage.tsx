@@ -7,9 +7,9 @@ import JoinEditor from './JoinEditor';
 export default function HomePage({ config, content }: NativeRouteProps) {
   return <>
     <SiteHeader config={config} />
-    <main id="main-content" className="home-main" tabIndex={-1}>
+    <main id="main" className="home-main" tabIndex={-1}>
       <div className="home-stage">
-        <div className="home-intro"><h1>{content.h1}</h1><p className="lead">{content.heroText}</p></div>
+        <div className="home-intro"><h1>{content.h1}</h1><p className="lead"><InlineCopy text={content.heroText}/></p></div>
         <JoinEditor t={uiStringsFor(config.language)} />
       </div>
       <div className="home-guide">{content.sections?.map((section, index) => <section key={section.id} id={section.id} className="guide-section">

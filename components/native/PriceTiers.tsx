@@ -18,9 +18,9 @@ export default function PriceTiers({ section, ctas, t }: { section: PageSection;
       const cta = ctas[i];
       return <article key={i} className="price-tier" hidden={i > 0 && (i === 2) !== yearly}>
         <h3>{item.title}</h3>
-        <p><strong className="price-figure">{price}</strong>{rest?.startsWith('.') ? null : rest?.split('.')[0]}</p>
+        {i === 0 && <p><strong className="price-figure">{price}</strong>{rest?.startsWith('.') ? null : rest?.split('.')[0]}</p>}
         <p><InlineCopy text={rest?.slice(rest.indexOf('.') + 1).trim() ?? ''}/></p>
-        {i === 0 && cta ? <a className="button page-primary" href={cta.href}>{cta.label}</a> : i > 0 ? <p className="sales-note">{t.proComingSoon}</p> : null}
+        {i === 0 && cta ? <a className="button page-primary" href="/">{cta.label}</a> : i > 0 ? <p className="sales-note">{t.proComingSoon}</p> : null}
       </article>;
     })}</div>
   </>;
