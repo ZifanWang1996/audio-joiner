@@ -225,7 +225,12 @@ export default function JoinEditor({ t }: { t: UiStrings }) {
       {clip.track && <details className="trim"><summary>{t.trim}</summary><div className="trim-grid">{(['inFrame', 'outFrame'] as const).map(edge => {
         const seconds = clip.track![edge] / SAMPLE_RATE;
         const label = edge === 'inFrame' ? t.start : t.end;
-        return <div key={edge}><label>{label} <input disabled={busy} type="number" min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="any" value={+seconds.toFixed(3)} onChange={e => trim(clip, edge, e.target.value)} /></label><input disabled={busy} type="range" aria-label={`${t.trim}: ${label}`} min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="0.001" value={seconds} onChange={e => trim(clip, edge, e.target.value)} /></div>;
+        const rangeId = `join-trim-${clip.id}-${edge}`;
+        return <div key={edge}>
+          <label htmlFor={rangeId}>{t.trim} {label}</label>
+          <input id={rangeId} name={edge === 'inFrame' ? 'trim-start-seconds' : 'trim-end-seconds'} data-input={edge === 'inFrame' ? 'trim-start-seconds' : 'trim-end-seconds'} disabled={busy} type="range" min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="0.001" value={seconds} onChange={e => trim(clip, edge, e.target.value)} />
+          <input aria-label={edge === 'inFrame' ? 'Exact start time in seconds' : 'Exact end time in seconds'} disabled={busy} type="number" min="0" max={clip.track!.channels[0].length / SAMPLE_RATE} step="any" value={+seconds.toFixed(3)} onChange={e => trim(clip, edge, e.target.value)} />
+        </div>;
       })}</div></details>}
       {clip.track && clips[i + 1]?.track && <button type="button" className="quiet seam" data-audition disabled={busy} onClick={() => void listen(i)}>{formatMessage(audition === i ? t.stopAudition : t.audition, { start: i + 1, end: i + 2 })}</button>}
     </li>)}</ol>}
