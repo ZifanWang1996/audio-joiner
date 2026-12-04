@@ -1,0 +1,42 @@
+{
+  "title": "Audio Joiner Contact",
+  "description": "Write to the owner for help with a join, a download, billing, or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page to write to the owner. Audio Joiner is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "tool-help",
+      "title": "Joins and downloads",
+      "body": "If a download sounds wrong, describe what you expected and what you heard. Include your browser, the clip order, and whether you used mixed formats; for a WAV issue, include the sample rate if you know it."
+    },
+    {
+      "id": "requests",
+      "title": "Other requests",
+      "body": "",
+      "items": [
+        {
+          "title": "Feature ideas",
+          "body": "Describe the audio task you were trying to finish and what stopped you."
+        },
+        {
+          "title": "Billing",
+          "body": "Include the purchase date and receipt reference, never a card number."
+        },
+        {
+          "title": "Privacy",
+          "body": "Describe the information you want reviewed or deleted. See how we handle [personal information](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "outside-scope",
+      "title": "What we cannot do",
+      "body": "The owner cannot recover audio you have deleted from your device or grant permission to use someone else’s recording."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage"
+  }
+}

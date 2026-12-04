@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/lecture.png",
+    "/images/lesson-plan.png",
+    "/images/listen.png",
+    "/images/sequence.png",
+    "/images/vision-manifest.json",
+    "/images/entities/export-workflow.svg",
+    "/images/entities/active-projects.svg",
+    "/images/entities/batch-projects-per-month.svg",
+    "/images/entities/saved-presets.svg",
+    "/images/entities/saved-project-lists.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Audio Joiner Privacy",
+  "description": "See what stays on your device and what Audio Joiner processes for site usage, accounts and billing.",
+  "h1": "Privacy",
+  "heroText": "Audio Joiner is an independent site run by its owner. This policy explains the difference between the recordings you work on and the information used to operate the site.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-files",
+      "title": "Recordings stay on your device",
+      "body": "When you [join your clips](/), the source audio, file names, previews and rendered audio stay in your browser and are not uploaded.",
+      "items": [
+        {
+          "title": "Files you save",
+          "body": "You control the copies you download. Saved project lists and output presets are stored on your device, not in your account."
+        }
+      ]
+    },
+    {
+      "id": "site-usage",
+      "title": "Usage counts and logs",
+      "body": "We count page views and actions in aggregate without storing individual analytics events. These counts use no analytics cookies, session IDs or third-party trackers.",
+      "items": [
+        {
+          "title": "Hosting logs",
+          "body": "The hosting service may log web requests for security and troubleshooting. Those logs are separate from the aggregate usage counts."
+        }
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "title": "Account and payment data",
+      "body": "For paid use, we process your email to sign you in and use necessary browser storage to keep you signed in.",
+      "items": [
+        {
+          "title": "Billing",
+          "body": "The hosted checkout provider handles card details. We use subscription status and billing references to manage access, refunds and billing records."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Ask about your data",
+      "body": "Use the form on our [contact page](/contact/) to ask about access, correction or deletion of personal information, where those rights apply. Describe what you want us to review and don't attach recordings or include payment card details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Audio Joiner",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

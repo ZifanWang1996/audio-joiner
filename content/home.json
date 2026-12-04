@@ -1,0 +1,143 @@
+{
+  "title": "Audio Joiner — Join Audio Files for Free",
+  "description": "Use Audio Joiner to arrange recordings, hear each transition and download one MP3 or WAV for free, without signing in.",
+  "h1": "Audio Joiner for One Continuous File",
+  "heroText": "With Audio Joiner, you can turn separate takes into one playable recording and download the complete file for free, without signing in.",
+  "ctas": [
+    {
+      "label": "Join my audio files",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-join",
+      "title": "Join your recordings",
+      "body": "Start with the files you want the listener to hear. Use only recordings you have permission to edit and share.",
+      "steps": [
+        {
+          "title": "Gather the takes",
+          "body": "Save any voice notes you want to include to your device first. For a class recorded in pieces, gather the introduction, the lesson and the closing questions before adding them to the same project."
+        },
+        {
+          "title": "Set the order",
+          "body": "Reorder clips so the numbers match the order you want a listener to hear. If several takes share the same name, use the spoken opening or closing words to identify them."
+        },
+        {
+          "title": "Trim the edges",
+          "body": "Cut a microphone check from the start or room noise from the end. Leave enough space around the words so you don't cut off the first or last syllable."
+        },
+        {
+          "title": "Save and check",
+          "body": "Export the sequence after checking the joins. Open the download in the player you expect listeners to use. Check that it opens, starts with the right take and includes the closing words."
+        }
+      ]
+    },
+    {
+      "id": "preview-joins",
+      "title": "Hear the join directly",
+      "body": "Preview joins between any adjoining pair to hear the first clip's ending and the next clip's opening without replaying the whole recording.",
+      "items": [
+        {
+          "title": "Direct cut",
+          "body": "Let the next clip start as soon as the previous one ends. Try this when the speaker finishes a sentence and the next take picks up the same thought."
+        },
+        {
+          "title": "Pause",
+          "body": "Leave silence between takes when listeners need a moment to switch topics. A short pause can mark the move from the lesson to questions without making it sound like the recording stopped."
+        },
+        {
+          "title": "Crossfade",
+          "body": "Let the outgoing clip fade down while the incoming clip fades up. This can soften a change in background sound; if two voices overlap and the words become hard to follow, use a pause instead."
+        },
+        {
+          "title": "Listen for a level jump",
+          "body": "If one speaker sounds much louder at the boundary, check the source recording. Changing the transition won't correct a volume difference that runs through an entire clip."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and device limits",
+      "body": "Use MP3 and WAV audio files, including mixed formats in the same project. The browser renders the recording on your device ([MDN rendering guide](https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/startRendering), read November 28, 2026).",
+      "items": [
+        {
+          "title": "MP3 for a smaller file",
+          "body": "Choose MP3 when you need a smaller file to send to students. It uses lossy compression, which can discard some audio detail to reduce file size."
+        },
+        {
+          "title": "WAV for further editing",
+          "body": "Choose WAV to avoid another round of lossy compression in this export. It won't restore detail that was already lost in a compressed source file."
+        },
+        {
+          "title": "Unreadable input",
+          "body": "For unsupported files, export a fresh copy from the original app. The [browser decoding reference](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) (read November 28, 2026) explains why decoding needs a complete file."
+        },
+        {
+          "title": "Large projects",
+          "body": "Available device memory limits how much audio you can join in one pass. If a long session fails to render, try fewer clips or a device with more memory."
+        }
+      ]
+    },
+    {
+      "id": "repeat-delivery",
+      "title": "Handle a week of classes",
+      "body": "Use one active project at a time for free. If you're preparing recordings for several classes each week, see [plans and billing](/pricing/) for the batch workflow.",
+      "items": [
+        {
+          "title": "One file per project",
+          "body": "Queue each class as its own project so the classes stay separate. After subscription verification, each project renders to its own downloadable file."
+        },
+        {
+          "title": "Reuse the output setup",
+          "body": "Save a named output preset for a course you prepare regularly. Keep a local project list for each set of recordings you need to return to."
+        },
+        {
+          "title": "Pro pricing and allowances",
+          "body": "Pro is $6 a month or $48 a year. Both billing options include 10 active projects, 60 batch projects per month, 10 saved presets and 10 saved project lists."
+        },
+        {
+          "title": "Who runs the site",
+          "body": "Audio Joiner is an independent site run by its owner. See [Privacy](/privacy/) for how the site handles file names and account information."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I layer background music under a lesson?",
+      "answer": "No. Use a multitrack editor if you want music to play under an entire lesson."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audio Joiner",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I layer background music under a lesson?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use a multitrack editor if you want music to play under an entire lesson."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

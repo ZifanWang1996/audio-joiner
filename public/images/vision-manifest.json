@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T03:28:09.650Z",
+  "assets": {
+    "/images/lecture.png": {
+      "path": "/images/lecture.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#aa7a59",
+        "#915b3d",
+        "#b89b85",
+        "#171716",
+        "#4e3324"
+      ],
+      "contentDescription": "A black microphone on a stand in the foreground, with rows of seats blurred in the background.",
+      "subjectTags": [
+        "microphone",
+        "lecture",
+        "auditorium",
+        "seating"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:28:09.650Z",
+      "sourceEtag": "d6bf4beef12064d63ce3a5dd12dd66bd"
+    },
+    "/images/lesson-plan.png": {
+      "path": "/images/lesson-plan.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d5d5d7",
+        "#b99983",
+        "#c8c7c8",
+        "#b6937b",
+        "#c7aa97"
+      ],
+      "contentDescription": "A person writes in an open planner on a wooden table; part of a book is visible at the bottom of the frame.",
+      "subjectTags": [
+        "planner",
+        "writing",
+        "book",
+        "table",
+        "lesson"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:28:09.650Z",
+      "sourceEtag": "4b697e63c35244e8605ff7535a4833b8"
+    },
+    "/images/listen.png": {
+      "path": "/images/listen.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#958578",
+        "#a3968a",
+        "#d6cbc6",
+        "#baaea6",
+        "#cbbbb4"
+      ],
+      "contentDescription": "A seated student wearing over-ear headphones writes in an open notebook at a table.",
+      "subjectTags": [
+        "student",
+        "headphones",
+        "notebook",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:28:09.650Z",
+      "sourceEtag": "0b06f408cb31ee9160c8184f6732e6ae"
+    },
+    "/images/sequence.png": {
+      "path": "/images/sequence.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#e5e5e6",
+        "#d8d8d8",
+        "#f8f7f8",
+        "#a8a4a8",
+        "#959394"
+      ],
+      "contentDescription": "A man stands between classroom tables, looking through and arranging printed pages.",
+      "subjectTags": [
+        "teacher",
+        "papers",
+        "classroom",
+        "lesson"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:28:09.650Z",
+      "sourceEtag": "414d1e54cd484d4aab80e3ba182830a0"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T03:28:09.650Z"
+  }
+}

@@ -1,0 +1,938 @@
+{
+  "title": "Audio Joiner — Arrange, Preview and Join Clips",
+  "description": "Put your recordings in order, listen across each join, then download one complete MP3 or WAV without uploading your audio.",
+  "brandName": "Audio Joiner",
+  "domain": "audio-joiner.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Audio Joiner — Join Audio Files for Free",
+      "description": "Use Audio Joiner to arrange recordings, hear each transition and download one MP3 or WAV for free, without signing in.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Audio Joiner",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "70e4e419f3f169d495a2ae5eabb59b270a302d4396561f40b3b1d14f14718d6e",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:390ea6b3a8b6361fe1bbc118574a9723997319e1ac80e337d8e9a3d7e985adb7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Audio Joiner Privacy",
+      "description": "See what stays on your device and what Audio Joiner processes for site usage, accounts and billing.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ba47312f3178869459229676a4c2f400b33a03c70d270b0d943d88d36645776a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:114118b5116770d2be23df366ee38468fe6beabf7a41ed6ceba4c8d0df6e0ccb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Audio Joiner Pricing",
+      "description": "Compare Audio Joiner pricing for free single-file exports and Pro batch exports with saved presets.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "40bb065625263daf9404e1c925d25dab9f973b5b8283c347d61e802323997a94",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:99fa9eed5e84118eea20007e98446f6e7f1e1bb4528e885a10e08da51fc6d220",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Audio Joiner Contact",
+      "description": "Write to the owner for help with a join, a download, billing, or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Audio Joiner Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "50a30f74729d5c029f3a0501a0775d7f47a91f4b4915ffb91ae80f643af68b82",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d561f2e2d8267dd5181ae403b0e61f9d3f06959de4072f7afddf2c4c9e1e02fd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Audio Joiner Terms of Use",
+      "description": "Read the terms for using your audio clips, managing a Pro subscription, and raising a billing issue.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Audio Joiner Terms of Use",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "02ad2419e00457595880772e0bdb9fa1f57e8cbdafc6804b45c3d3a862c50ea6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:27de5fe694b1cde4720b20e22ac8c42ba75d9184e4d172c20ff189411d5ce390",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Audio Joiner",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f6ce53",
+    "surface": "#fffcf4",
+    "text": "#153c34",
+    "accent": "#14634f",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f6ce53",
+      "surface": "#fffcf4",
+      "text": "#153c34",
+      "accent": "#14634f",
+      "secondary": "#e6eee7",
+      "gradient": {
+        "angle": 195,
+        "from": "#dbc153",
+        "to": "#b2ae52"
+      },
+      "font": "'Source Sans 3', Arial, sans-serif",
+      "headingFont": "'DM Sans', Arial, sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1.1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Hear where your clips meet",
+      "lede": "Arrange your recordings, listen across each join, then download one file."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "Numbered waveform strips with a playable splice between neig",
+              "capability": "join"
+            },
+            {
+              "type": "tool",
+              "variant": "Reveal repeat delivery inside the same editor's More options",
+              "capability": "batch"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "how-to-join"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "preview-joins",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "source": "preview-joins",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "formats-and-limits"
+        },
+        {
+          "type": "prose",
+          "source": "repeat-delivery"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "tool",
+                "capability": "join"
+              },
+              {
+                "type": "tool",
+                "variant": "在同一编辑区内按需展开",
+                "capability": "batch"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "source": "how-to-join"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "preview-joins",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "source": "preview-joins",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "formats-and-limits"
+          },
+          {
+            "type": "prose",
+            "source": "repeat-delivery"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "prose",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "Working data-shipsite-contact message form with server-confi"
+          },
+          {
+            "type": "prose",
+            "source": "tool-help"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "prose",
+            "source": "outside-scope"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "local-files"
+          },
+          {
+            "type": "prose",
+            "source": "site-usage"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "your-audio"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "prose",
+            "source": "handling-information"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "join",
+      "title": "Export sequence",
+      "jtbd": "Arrange local MP3 and WAV clips in numbered order, trim their edges, audition any adjoining pair with the selected pause or crossfade, and export the same sequence as one playable MP3 or WAV.",
+      "inputs": [
+        {
+          "id": "clips",
+          "kind": "file",
+          "label": "Choose audio files",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "One lesson recorded in 180-second and 60-second WAV takes, approximately 42 MB together, or mixed MP3 and WAV."
+          }
+        },
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Output format",
+          "options": [
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "mp3",
+              "label": "MP3"
+            }
+          ]
+        },
+        {
+          "id": "boundary",
+          "kind": "select",
+          "label": "Between clips",
+          "options": [
+            {
+              "value": "pause",
+              "label": "Pause"
+            },
+            {
+              "value": "crossfade",
+              "label": "Crossfade"
+            }
+          ]
+        },
+        {
+          "id": "seconds",
+          "kind": "number",
+          "label": "Duration in seconds"
+        }
+      ],
+      "output": {
+        "label": "Joined recording",
+        "description": "A playable local file with its waveform, name, duration, format, byte size and download. Preview and export use the same ordered edit list."
+      },
+      "acceptance": [
+        {
+          "id": "joined-pair",
+          "given": {
+            "format": "wav"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0:07"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "clips",
+              "fixture": "music-wav"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-clip]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "click",
+              "target": "More options"
+            },
+            {
+              "do": "select",
+              "target": "#boundary",
+              "value": "crossfade"
+            },
+            {
+              "do": "type",
+              "target": "#seconds",
+              "text": "1"
+            },
+            {
+              "do": "click",
+              "target": "[data-audition]"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "Download WAV",
+              "state": "visible"
+            },
+            {
+              "do": "download",
+              "target": "Download WAV",
+              "minBytes": 10000,
+              "type": "wav",
+              "minSeconds": 6.9
+            }
+          ],
+          "files": {
+            "clips": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Audio, clip names, previews and exports never leave this browser."
+    },
+    {
+      "id": "batch",
+      "title": "Render queued projects",
+      "jtbd": "Queue local clip projects with saved output presets after subscription verification and render each ordered project to its own downloadable audio file.",
+      "inputs": [
+        {
+          "id": "preset-name",
+          "kind": "text",
+          "label": "Preset name",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Project downloads",
+        "description": "One playable download per authorized queued project, labelled with its project number and actual file format."
+      },
+      "acceptance": [
+        {
+          "id": "two-projects",
+          "given": {
+            "preset-name": "Seminar WAV"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Activate and verify trial"
+            },
+            {
+              "do": "click",
+              "target": "Save preset"
+            },
+            {
+              "do": "select",
+              "target": "[data-saved-presets]",
+              "value": "Seminar WAV"
+            },
+            {
+              "do": "click",
+              "target": "Queue current project"
+            },
+            {
+              "do": "click",
+              "target": "[data-move-down]",
+              "nth": [
+                0
+              ]
+            },
+            {
+              "do": "click",
+              "target": "Queue current project"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-batch-download]",
+              "min": 2,
+              "max": 2
+            },
+            {
+              "do": "download",
+              "target": "Download project 1",
+              "type": "wav",
+              "minSeconds": 6.9
+            },
+            {
+              "do": "download",
+              "target": "Download project 2",
+              "type": "wav",
+              "minSeconds": 6.9
+            }
+          ],
+          "setup": [
+            {
+              "toolId": "join",
+              "acceptanceId": "joined-pair"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Audio stays local. Queue authorization sends only account and opaque job identifiers; the server verifies subscription and allowance for every job."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Arrange local MP3 and WAV clips in numbered order, trim their edges, audition any adjoining pair with the selected pause or crossfade, and export the same sequence as one playable MP3 or WAV.",
+      "Queue local clip projects with saved output presets after subscription verification and render each ordered project to its own downloadable audio file."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "c650f2b92897640ad947ce0a871dd1f30a086b8ee9725be9cfe0eb17b29e548a",
+  "assetPlan": [
+    {
+      "path": "/images/lecture.png",
+      "subject": "A lecturer addressing the room",
+      "purpose": "",
+      "alt": "Lecturer speaking into a microphone",
+      "source": "https://images.pexels.com/photos/4331578/pexels-photo-4331578.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/black-microphone-in-light-conference-hall-4331578/",
+      "license": "pexels-license",
+      "attribution": "Borta via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide shallow crop along the lower edge of the tool introduction; never behind a control."
+    },
+    {
+      "path": "/images/sequence.png",
+      "subject": "Teacher putting lesson notes in order",
+      "purpose": "",
+      "alt": "Lesson pages being arranged by hand",
+      "source": "https://images.pexels.com/photos/6683450/pexels-photo-6683450.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-low-angle-shot-of-a-man-putting-test-paper-on-the-table-6683450/",
+      "license": "pexels-license",
+      "attribution": "Andy Barbour via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-to-join",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set opposite the ordered instructions without a frame."
+    },
+    {
+      "path": "/images/listen.png",
+      "subject": "A student listening through headphones",
+      "purpose": "",
+      "alt": "Student wearing headphones",
+      "source": "https://images.pexels.com/photos/5553631/pexels-photo-5553631.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/focused-male-student-writing-in-document-while-doing-homework-5553631/",
+      "license": "pexels-license",
+      "attribution": "Armin Rimoldi via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "preview-joins",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tight profile crop next to the seam explanation; draw the seam itself from data."
+    },
+    {
+      "path": "/images/lesson-plan.png",
+      "subject": "Planning another lesson",
+      "purpose": "",
+      "alt": "Teacher making handwritten notes",
+      "source": "https://images.pexels.com/photos/6929160/pexels-photo-6929160.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-a-diary-6929160/",
+      "license": "pexels-license",
+      "attribution": "Polina Tankilevitch via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "repeat-delivery",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Shallow landscape alongside repeat delivery, not a testimonial."
+    },
+    {
+      "path": "/images/entities/export-workflow.svg",
+      "subject": "Export workflow",
+      "purpose": "",
+      "alt": "Export workflow",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "export-workflow",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/active-projects.svg",
+      "subject": "Active projects",
+      "purpose": "",
+      "alt": "Active projects",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "active-projects",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-projects-per-month.svg",
+      "subject": "Batch projects per month",
+      "purpose": "",
+      "alt": "Batch projects per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "batch-projects-per-month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-presets.svg",
+      "subject": "Saved presets",
+      "purpose": "",
+      "alt": "Saved presets",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-presets",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-project-lists.svg",
+      "subject": "Saved project lists",
+      "purpose": "",
+      "alt": "Saved project lists",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "saved-project-lists",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#f6ce53;--surface:#fffcf4;--text:#153c34;--accent:#14634f;--secondary:#e6eee7}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:18px/1.5 'Source Sans 3',Arial,sans-serif}h1,h2,h3{font-family:'DM Sans',Arial,sans-serif;text-wrap:balance}main,header,footer{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}select,progress{appearance:none}select{padding:8px 36px 8px 12px;border:2px solid #547068;background:var(--surface)}.select-wrap{position:relative}.select-wrap:after{content:'';position:absolute;right:12px;top:40%;border:solid var(--text);border-width:0 2px 2px 0;padding:3px;transform:rotate(45deg);pointer-events:none}progress{width:100%;height:8px;border:0;background:#cad9cd}progress::-webkit-progress-bar{background:#cad9cd}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.zone.drag-over,.picker.drag-over,.zone.drag-over .picker{border:2px solid var(--accent);background:#f6ce53}.picker:active,select:active{background:#bdd1c6;transform:translateY(2px)}[data-state^=result] .result .wave{animation:arrive 180ms ease-out both}@keyframes arrive{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){[data-state^=result] .result .wave{animation:none}}@media(max-width:700px){.stage{display:flex;flex-direction:column}.intro{display:contents}.intro h1{order:0;font-size:36px}.tool{order:1}.intro p{order:2}.zone>svg{display:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "join",
+      "batch"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/lecture.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Audio Joiner",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help and policies",
+      "links": [
+        {
+          "label": "Audio Joiner Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Audio Joiner is an independent site run by its owner.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}
