@@ -63,3 +63,5 @@ input:not([type=file],[type=range]),select,textarea{border:1px solid var(--line)
 .batch-controls label{display:grid;gap:4px;min-width:0;max-width:100%}
 .batch-controls :is(input,select){min-height:40px;max-width:100%;border:1px solid #89929b;border-radius:6px;background:#151b22;color:#fffdf6;padding:6px 10px}
 .batch-projects li{margin-block:8px;align-items:center;overflow-wrap:anywhere}
+
+.trim-grid input[type="range"]{display:block;width:100%;min-width:0;height:44px;touch-action:none;cursor:pointer}
